@@ -21,17 +21,20 @@ button.x{background:var(--acc);color:#222}
 .total{display:flex;justify-content:space-between;align-items:center;background:#00787a;color:#fff;border-radius:10px;padding:14px;margin-top:10px;font-size:18px}.total b{font-size:26px}
 #count{color:var(--mut);font-size:13px;margin:0 0 6px}
 @media(min-width:968px){main section:first-child{order:2}}
+@media(max-width:967px){header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;padding:10px 16px}body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#00787a;z-index:10}main{padding:10px 10px 90px;gap:10px}.scroll{max-height:38vh}section{padding:10px}h2{margin-bottom:6px;font-size:16px}input,select{padding:8px;margin-bottom:6px}td{padding:5px 6px}section:nth-child(2) .scroll{max-height:28vh}.total{position:fixed;left:0;right:0;bottom:0;z-index:9;margin:0;border-radius:0;border-top:4px solid var(--acc);padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px))}}
+.plus{display:inline-block;background:#00787a;color:#fff;border-radius:8px;min-width:34px;padding:6px 10px;text-align:center;margin:0 4px}
 </style>
-  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TGG4QMFB"></script>
+
+
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TGG4QMFB"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
 </script>
+
+
 </head>
-
-
-
 <body>
 <header><b>Jeddah Team</b><span><i>J</i><em>محمد ابوالعطا</em></span></header>
 <main>
@@ -53,7 +56,7 @@ function list(){const w=$('q').value.toLowerCase().split(/\s+/).filter(Boolean),
 const r=[];D.forEach((x,i)=>{const t=(x[0]+' '+x[1]+' '+x[3]).toLowerCase();if((all||x[4])&&w.every(k=>t.includes(k)))r.push(i)});
 $('count').textContent='عدد النتائج: '+r.length;
 $('list').innerHTML=r.map(i=>row(i,S.has(i)?'✓':'+','')).join('')||'<tr><td colspan="3">لا توجد نتائج، جرّب «كل الخدمات»</td></tr>'}
-function sel(){const a=[...S];$('sel').innerHTML=a.map(i=>row(i,'✕','x')).join('')||'<tr><td colspan="3">اضغط + لإضافة تحليل</td></tr>';
+function sel(){const a=[...S];$('sel').innerHTML=a.map(i=>row(i,'✕','x')).join('')||'<tr><td colspan="3">اضغط <span class="plus">+</span> لإضافة تحليل</td></tr>';
 $('num').textContent=a.length;$('sum').textContent=fmt(a.reduce((s,i)=>s+D[i][2],0))}
 function toggle(e){const b=e.target.closest('button[data-i]');if(!b)return;const i=+b.dataset.i;S.has(i)?S.delete(i):S.add(i);const p=$('list').parentNode.parentNode,y=p.scrollTop;list();p.scrollTop=y;sel()}
 $('list').onclick=$('sel').onclick=toggle;$('q').oninput=$('f').onchange=list;$('clear').onclick=()=>{S.clear();list();sel()};
