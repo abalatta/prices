@@ -20,13 +20,24 @@ tr.on{background:var(--hi)}button{font:inherit;border:0;border-radius:8px;backgr
 button.x{background:var(--acc);color:#222}
 .total{display:flex;justify-content:space-between;align-items:center;background:#00787a;color:#fff;border-radius:10px;padding:14px;margin-top:10px;font-size:18px}.total b{font-size:26px}
 #count{color:var(--mut);font-size:13px;margin:0 0 6px}
-</style></head><body>
+@media(min-width:968px){main section:first-child{order:2}}
+</style>
+</head>
+
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TGG4QMFB"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+
+<body>
 <header><b>Jeddah Team</b><span><i>J</i><em>محمد ابوالعطا</em></span></header>
 <main>
 <section><h2>قائمة التحاليل</h2>
 <input id="q" type="search" placeholder="ابحث باسم التحليل أو الكود…">
-<select id="f"><option value="lab">التحاليل المعملية فقط</option><option value="all">كل الخدمات</option></select>
-<p id="count"></p><div class="scroll"><table><thead><tr><th>التحليل</th><th>السعر (ريال)</th><th></th></tr></thead><tbody id="list"></tbody></table></div></section>
+<select id="f"><option value="lab">التحاليل المعملية فقط</option><option value="all" selected>كل الخدمات</option></select>
+<p id="count"></p><div class="scroll"><table dir="ltr"><thead><tr><th>التحليل</th><th>السعر (ريال)</th><th></th></tr></thead><tbody id="list"></tbody></table></div></section>
 <section><h2>التحاليل المختارة</h2>
 <div class="scroll"><table><thead><tr><th>التحليل</th><th>السعر (ريال)</th><th></th></tr></thead><tbody id="sel"></tbody></table></div>
 <div class="total"><span>المجموع (<span id="num">0</span>)</span><span><b id="sum">0</b> ريال</span></div>
